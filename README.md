@@ -15,8 +15,7 @@
 
 `recover_bmi(df)` requires `subject_id`, `record_id`, `visit_agedays`, `visit_height_cm`, `visit_weight_kg`, `height_ref_median`, `BMI_ref_P95` and Boolean columns `BMI_recovery_candidate`, `valid_weight`, `height_clean`, `valid_height`. Candidates have excluded height and accepted weight. Supply finite positive age- and sex-specific CDC reference values and positive valid weights. Height is in cm, weight in kg.
 
-The function estimates height and BMI and returns eligibility flags for the 180-, 365- and 730-day rules. For temporal evaluation, historical acceptance flags must be obtained without using future measurements. The rules concern binary obesity classification, not agreement across all BMI categories.
-
+The function estimates height and BMI and returns eligibility flags for the 180-, 365- and 730-day rules. For temporal evaluation, historical acceptance flags must be obtained without using future measurements.
 ## BMI_prediction.py
 
 `trajectory_features(data)` takes `subject_id`, `visit_agedays` and `pct95` (100 × BMI / reference 95th percentile BMI). Use the median of accepted measurements on each date and retain only dates preceding the target. For an augmented history, add eligible recovered BMI dates only where accepted BMI is unavailable; use the 180-day rule.
@@ -38,7 +37,7 @@ grouped, pooled = calibrate_intervals(cal, 'Tracking', 0.95)
 intervals = prediction_intervals(ev, 'Tracking', grouped, pooled)
 ```
 
-Use 0.90 or 0.95 for nominal interval coverage. Pooled calibration is used for strata with fewer than 100 observations; this does not establish coverage within each sparse stratum. Classification is deferred when the interval crosses 100%BMIp95. For sequential updating, apply the same prediction function to successive prefixes of the five most recent historical measurement dates.
+Use 0.90 or 0.95 for nominal interval coverage. Pooled calibration is used for strata with fewer than 100 observations. Classification is deferred when the interval crosses 100%BMIp95. For sequential updating, apply the same prediction function to successive prefixes of the five most recent historical measurement dates.
 
 ## PRS_development.py
 
