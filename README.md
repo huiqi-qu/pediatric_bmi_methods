@@ -64,4 +64,4 @@ rates = {stage: contrast(c, b, V) for stage, c in
 
 ## Acknowledgment
 
-The study builds on earlier pediatric anthropometric modeling by Steven H. Gilhool, including Bayesian height reliability assessment and BMI reference calculations (https://github.com/stgilhool/calculate_bmi_percentile). The initial posterior threshold was informed by that earlier work. The present scripts use a residual-based mixture model with age- and interval-specific variance calibration. They do not include the earlier four-parameter growth model, MCMC implementation, Gaussian process models or BMI percentile and z-score calculator.
+The study builds on earlier pediatric anthropometric modeling by Steven H. Gilhool, including Bayesian height reliability assessment and BMI reference calculations (https://github.com/stgilhool/calculate_bmi_percentile). The present scripts use a residual-based mixture model with age- and interval-specific variance calibration.
